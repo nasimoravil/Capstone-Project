@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Proxy Rotator Dashboard</title>
+    
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <!-- Left Sidebar Navigation -->
+    <aside class="oval-sidebar">
+        <h1>IntRot</h1>
+        
+        <!-- Power Toggle Button -->
+        <button id="power-toggle-btn" class="power-toggle off">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 3L13 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17.5 6.5C19.5 8.5 20.5 11.2 19.8 14C19.1 16.8 16.9 19 14.1 19.7C11.3 20.4 8.50001 19.4 6.50001 17.4C4.50001 15.4 3.50001 12.7 4.20001 9.9C4.90001 7.1 7.10001 4.9 9.90001 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="status-text">OFF</span>
+        </button>
+        
+        <!-- Navigation Menu -->
+        <nav>
+            <ul class="nav-menu">
+                <li>
+                    <a href="#" id="nav-dashboard" class="nav-item active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                            <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                            <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                            <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-blocked-list" class="nav-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>Blocked List</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-settings" class="nav-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>System Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Top Bar -->
+    <header id="top-bar">
+        <!-- Help Dialogue Box -->
+        <div id="help-dialogue-box" class="help-search">
+            <input type="text" placeholder="Search or ask the system for help..." class="help-input">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        
+        <!-- User Profile Button -->
+        <button id="user-profile-btn" class="user-profile">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-container">
+        <!-- Dashboard View (Default) -->
+        <div id="dashboard-view" class="main-view">
+            <!-- Column 1: Status Panel -->
+            <div class="status-panel">
+                <h2>System Health & Architecture</h2>
+                
+                <!-- FastAPI Status Card -->
+                <div class="status-card" id="fastapi-status">
+                    <h3>FastAPI Backend</h3>
+                    <div class="status-indicator-group">
+                        <span class="status-indicator active"></span>
+                        <span class="status-text">Running</span>
+                    </div>
+                    <div class="status-details">
+                        <p>Port: 8000</p>
+                        <p>Uptime: 2h 34m</p>
+                    </div>
+                </div>
+                
+                <!-- SwiftShadow Status Card -->
+                <div class="status-card" id="swiftshadow-status">
+                    <h3>SwiftShadow Proxy</h3>
+                    <div class="status-indicator-group">
+                        <span class="status-indicator active"></span>
+                        <span class="status-text">Connected</span>
+                    </div>
+                    <div class="status-details">
+                        <p>Active Proxies: 15</p>
+                        <p>Response Time: 120ms</p>
+                    </div>
+                </div>
+                
+                <!-- MITM Proxy Status Card -->
+                <div class="status-card" id="mitmproxy-status">
+                    <h3>MITM Proxy</h3>
+                    <div class="status-indicator-group">
+                        <span class="status-indicator active"></span>
+                        <span class="status-text">Intercepting</span>
+                    </div>
+                    <div class="status-details">
+                        <p>Port: 8080</p>
+                        <p>Requests Logged: 1,247</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Column 2: Metrics & Demo -->
+            <div class="demo-panel">
+                <h2>Live Metrics & Request Simulation</h2>
+                
+                <!-- Globe Icon/Panel -->
+                <div id="proxy-strategy-display" class="strategy-display">
+                    <div class="globe-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="strategy-label">Current Strategy: Geo-Targeted Rotation</p>
+                </div>
+                
+                <!-- Blocked Sites List -->
+                <div id="blocked-list-panel" class="blocked-sites">
+                    <h3>Recently Blocked Hosts</h3>
+                    <ul class="blocked-list">
+                        <li>example.com <span class="timestamp">2 min ago</span></li>
+                        <li>api.service.net <span class="timestamp">5 min ago</span></li>
+                        <li>data.scraper-target.org <span class="timestamp">8 min ago</span></li>
+                        <li>secure.website.io <span class="timestamp">12 min ago</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Current IP</h4>
+                        <p class="metric-value">192.168.1.105</p>
+                        <span class="metric-location">United States</span>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Rotation Count</h4>
+                        <p class="metric-value">847</p>
+                        <span class="metric-subtitle">Today</span>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Success Rate</h4>
+                        <p class="metric-value">94.7%</p>
+                        <span class="metric-subtitle">Last 100 requests</span>
+                    </div>
+                </div>
+                
+                <!-- Request Simulator -->
+                <div class="request-demo">
+                    <h3>Request Simulator</h3>
+                    <div class="demo-controls">
+                        <input type="url" id="target-url" class="target-url-input" placeholder="Enter target URL..." value="https://httpbin.org/ip">
+                        <button id="send-request-btn" class="send-request-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
+                                <polygon points="22,2 15,22 11,13 2,9 22,2" fill="currentColor"/>
+                            </svg>
+                            SEND REQUEST
+                        </button>
+                    </div>
+                    <div id="request-response" class="response-display">
+                        <p class="response-placeholder">Response will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings View (Hidden by default) -->
+        <div id="settings-view" class="main-view hidden">
+            <h2>System Settings</h2>
+            
+            <div class="settings-panel">
+                <div class="setting-group">
+                    <label for="rotation-frequency">Rotation Frequency</label>
+                    <select id="rotation-frequency" class="setting-select">
+                        <option value="30">Every 30 seconds</option>
+                        <option value="60" selected>Every 1 minute</option>
+                        <option value="300">Every 5 minutes</option>
+                        <option value="600">Every 10 minutes</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="font-size">Font Size</label>
+                    <select id="font-size" class="setting-select">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="theme-mode">Theme Mode</label>
+                    <select id="theme-mode" class="setting-select">
+                        <option value="light">Light</option>
+                        <option value="dark" selected>Dark</option>
+                        <option value="auto">Auto</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="max-retries">Max Retries</label>
+                    <input type="number" id="max-retries" class="setting-input" value="3" min="1" max="10">
+                </div>
+                
+                <div class="setting-group">
+                    <label for="timeout-duration">Request Timeout (seconds)</label>
+                    <input type="number" id="timeout-duration" class="setting-input" value="30" min="5" max="120">
+                </div>
+                
+                <div class="settings-actions">
+                    <button class="save-settings-btn">Save Settings</button>
+                    <button class="reset-settings-btn">Reset to Defaults</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
