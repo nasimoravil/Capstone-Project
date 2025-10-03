@@ -177,21 +177,22 @@
                     </div>
                 </div>
                 
-                <!-- Request Simulator -->
+                <!-- Proxy Rotation Simulator -->
                 <div class="request-demo">
-                    <h3>Request Simulator</h3>
+                    <h3>Proxy Rotation Simulator</h3>
                     <div class="demo-controls">
-                        <input type="url" id="target-url" class="target-url-input" placeholder="Enter target URL..." value="https://httpbin.org/ip">
+                        <input type="url" id="target-url" class="target-url-input" placeholder="Enter URL for logging (optional)..." value="https://example.com">
                         <button id="send-request-btn" class="send-request-btn">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
-                                <polygon points="22,2 15,22 11,13 2,9 22,2" fill="currentColor"/>
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/>
                             </svg>
-                            SEND REQUEST
+                            ROTATE PROXY
                         </button>
                     </div>
                     <div id="request-response" class="response-display">
-                        <p class="response-placeholder">Response will appear here...</p>
+                        <p class="response-placeholder">Proxy rotation results will appear here...</p>
                     </div>
                 </div>
             </div>

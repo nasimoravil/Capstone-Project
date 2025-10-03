@@ -14,7 +14,7 @@ const COLORS = {
 };
 
 // Backend API endpoint
-const BACKEND_URL = 'http://localhost:8000/api/scrape_url';
+const BACKEND_URL = 'http://localhost:8000/api/rotate_proxy';
 
 // Auto-rotation variables
 let autoRotationTimer = null;
@@ -184,7 +184,7 @@ function handlePowerToggle() {
         }
         
         // Update system status message
-        updateSystemStatusMessage('Proxy System Active - Rotation Enabled');
+        updateSystemStatusMessage('Proxy Management System Active - Rotation Enabled');
         
         // Animate status indicators
         animateStatusIndicators(true);
@@ -207,7 +207,7 @@ function handlePowerToggle() {
         }
         
         // Update system status message
-        updateSystemStatusMessage('Proxy System Inactive - Manual Mode');
+        updateSystemStatusMessage('Proxy Management System Inactive - Manual Mode');
         
         // Animate status indicators
         animateStatusIndicators(false);
@@ -233,7 +233,7 @@ function startAutoRotation() {
                 const response = await fetch(BACKEND_URL, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({target_url: 'https://httpbin.org/ip'})
+                    body: JSON.stringify({target_url: 'auto_rotation'})
                 });
                 if (response.ok) {
                     const data = await response.json();
@@ -390,7 +390,7 @@ function handleSettingsToggle() {
     }
 }
 
-// ===== 7. REQUEST SIMULATION FUNCTIONALITY ===== //
+// ===== 7. PROXY ROTATION FUNCTIONALITY ===== //
 function handleSendRequest() {
     const targetUrlInput = document.getElementById('target-url');
     const sendRequestBtn = document.getElementById('send-request-btn');
@@ -399,17 +399,17 @@ function handleSendRequest() {
     
     const targetUrl = targetUrlInput.value.trim();
     
-    // Input validation
+    // Input validation (optional for logging)
     if (!targetUrl) {
-        showResponseMessage('Please enter a target URL', COLORS.ORANGE);
+        showResponseMessage('Please enter a URL for logging purposes', COLORS.ORANGE);
         return;
     }
     
-    // Start simulation
-    simulateRequest(targetUrl, sendRequestBtn);
+    // Start proxy rotation
+    simulateProxyRotation(targetUrl, sendRequestBtn);
 }
 
-async function simulateRequest(targetUrl, button) {
+async function simulateProxyRotation(targetUrl, button) {
     // UI Feedback - Loading state
     const originalText = button.innerHTML;
     button.innerHTML = `
@@ -419,13 +419,13 @@ async function simulateRequest(targetUrl, button) {
                 <animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="1s" repeatCount="indefinite"/>
             </path>
         </svg>
-        CONNECTING...
+        ROTATING...
     `;
     button.disabled = true;
     button.style.opacity = '0.7';
     
     try {
-        // Perform fetch request to FastAPI backend
+        // Perform proxy rotation request to FastAPI backend
         const response = await fetch(BACKEND_URL, {
             method: 'POST',
             headers: {
@@ -451,7 +451,7 @@ async function simulateRequest(targetUrl, button) {
             updateMetrics();
             
             // Show success message with Tron Blue color
-            showResponseMessage(data.message || `✅ Request Successful! Data retrieved via proxy: ${data.rotated_ip}`, COLORS.TRON_BLUE);
+            showResponseMessage(data.message || `✅ Proxy Rotation Successful! Rotated to: ${data.rotated_ip}`, COLORS.TRON_BLUE);
             
             // Update blocked list with successful entry
             updateBlockedList(targetUrl, false);

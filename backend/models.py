@@ -8,28 +8,28 @@ from typing import Optional
 
 
 class ScrapeRequest(BaseModel):
-    """Schema for incoming scrape requests"""
-    target_url: str = Field(..., description="The target URL to scrape", min_length=1)
+    """Schema for proxy rotation requests"""
+    target_url: str = Field(..., description="The target URL for logging purposes", min_length=1)
     
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
-                "target_url": "https://httpbin.org/ip"
+                "target_url": "https://example.com"
             }
         }
 
 
 class ScrapeResponse(BaseModel):
-    """Schema for scrape operation responses"""
-    success: bool = Field(..., description="Whether the scrape operation was successful")
-    message: str = Field(..., description="Detailed message about the operation")
-    rotated_ip: str = Field(..., description="The IP address used for the request")
+    """Schema for proxy rotation operation responses"""
+    success: bool = Field(..., description="Whether the proxy rotation was successful")
+    message: str = Field(..., description="Detailed message about the rotation operation")
+    rotated_ip: str = Field(..., description="The IP address that was rotated to")
     
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "success": True,
-                "message": "Request successful via proxy rotation",
+                "message": "Proxy rotation successful",
                 "rotated_ip": "192.168.1.105"
             }
         }
@@ -43,7 +43,7 @@ class SystemStatusResponse(BaseModel):
     active_proxies: Optional[int] = Field(None, description="Number of active proxies")
     
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "status": "Proxy Rotator Backend Online",
                 "version": "1.0",
